@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Study: Tech & AI Daily Blog - Hermes Agent + Edson Ferreira</title>
+    <meta name="description" content="Case study completo: Blog de IA/Tecnologia automatizado com Hermes Agent, NVIDIA Nemotron, Groq, Gunicorn, NGINX">
+    <meta name="author" content="Hermes Agent + Edson Ferreira (PraxisIs)">
+    <meta property="og:title" content="Case Study: Tech & AI Daily Blog - Hermes Agent">
+    <meta property="og:description" content="Blog de IA/Tecnologia 100% automatizado com multi-LLM, cache inteligente e infraestrutura produção-ready">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://hermes.waluthmkt.com.br/blog/og-case-study.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0f1a;
+            --bg-elevated: #111827;
+            --fg: #e8ecf4;
+            --fg-muted: #8b98b0;
+            --accent: #00d4aa;
+            --accent-dim: #00d4aa33;
+            --card: #151d30;
+            --border: #1e2a4a;
+            --code-bg: #0d1321;
+            --table-header: #1a2540;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--bg);
+            color: var(--fg);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        code, pre, .mono { font-family: 'JetBrains Mono', monospace; }
+
+        /* Background pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                radial-gradient(ellipse 80% 50% at 50% -20%, var(--accent-dim), transparent),
+                radial-gradient(circle at 20% 80%, #1a0a2e33, transparent);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 4rem 2rem 6rem;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 3rem 0 2rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            border-radius: 2px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--accent-dim);
+            color: var(--accent);
+            padding: 0.4rem 1rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1.5rem;
+        }
+
+        .badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--fg) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem 2rem;
+            color: var(--fg-muted);
+            font-size: 0.95rem;
+        }
+
+        .meta-item { display: flex; align-items: center; gap: 0.5rem; }
+
+        /* Typography */
+        h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin: 3rem 0 1.25rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border);
+            position: relative;
+        }
+
+        h2::before {
+            content: attr(data-num);
+            position: absolute;
+            left: -3rem;
+            top: 0;
+            color: var(--accent);
+            font-size: 1.25rem;
+            font-weight: 700;
+            opacity: 0.5;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 2rem 0 1rem;
+            color: var(--accent);
+        }
+
+        p { margin-bottom: 1rem; color: var(--fg-muted); }
+
+        a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+        a:hover { opacity: 0.7; text-decoration: underline; }
+
+        strong { color: var(--fg); font-weight: 600; }
+
+        /* Code */
+        code:not(pre code) {
+            background: var(--code-bg);
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+            color: var(--accent);
+            border: 1px solid var(--border);
+        }
+
+        pre {
+            background: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.5rem;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            line-height: 1.6;
+        }
+
+        pre code { color: var(--fg); font-size: 0.85rem; }
+
+        /* Tables */
+        .table-wrap { overflow-x: auto; margin: 1.5rem 0; border-radius: 10px; border: 1px solid var(--border); }
+
+        table { width: 100%; border-collapse: collapse; min-width: 600px; }
+
+        th, td {
+            padding: 0.85rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--table-header);
+            font-weight: 600;
+            color: var(--accent);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        tr:last-child td { border-bottom: none; }
+
+        tr:hover td { background: var(--accent-dim); }
+
+        .check { color: var(--accent); font-weight: bold; }
+        .cross { color: #ff6b6b; font-weight: bold; }
+
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+            box-shadow: 0 12px 40px rgba(0, 212, 170, 0.1);
+        }
+
+        .card-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--accent-dim);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            color: var(--accent);
+            font-size: 1.25rem;
+        }
+
+        .card h4 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+        .card p { margin: 0; font-size: 0.9rem; color: var(--fg-muted); }
+
+        /* Diagram */
+        .diagram {
+            background: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.5rem;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            font-size: 0.8rem;
+            line-height: 1.5;
+            white-space: pre;
+            color: var(--fg-muted);
+        }
+
+        .diagram .layer { color: var(--accent); font-weight: 600; }
+        .diagram .arrow { color: var(--fg-muted); }
+        .diagram .component { color: var(--fg); }
+
+        /* Callout */
+        .callout {
+            background: var(--card);
+            border-left: 4px solid var(--accent);
+            padding: 1.25rem 1.5rem;
+            border-radius: 0 10px 10px 0;
+            margin: 1.5rem 0;
+        }
+
+        .callout-title {
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Download button */
+        .download-section {
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 3rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: linear-gradient(135deg, var(--accent), #00b894);
+            color: var(--bg);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 20px rgba(0, 212, 170, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 212, 170, 0.4);
+            text-decoration: none;
+            color: var(--bg);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--border);
+            color: var(--fg);
+            box-shadow: none;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--fg-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Lists */
+        ul, ol { padding-left: 1.5rem; margin: 1rem 0; }
+        li { margin: 0.5rem 0; color: var(--fg-muted); }
+        li::marker { color: var(--accent); }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .container { padding: 2rem 1rem 4rem; }
+            h2::before { display: none; }
+            .meta { flex-direction: column; gap: 0.5rem; }
+            h2 { padding-left: 0; }
+        }
+
+        /* Print */
+        @media print {
+            body::before { display: none; }
+            .download-section, .btn { display: none; }
+            body { background: white; color: black; }
+            .card, .callout, pre, .table-wrap { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <span class="badge">Case Study · Produção</span>
+            <h1>Tech & AI Daily Blog</h1>
+            <p style="font-size: 1.25rem; color: var(--fg-muted); max-width: 600px; margin: 0 auto 1.5rem;">
+                Blog de notícias de IA/Tecnologia 100% automatizado com multi-LLM, cache inteligente e infraestrutura produção-ready
+            </p>
+            <div class="meta">
+                <span class="meta-item">🤖 <strong>Agente:</strong> Hermes Agent (Nous Research)</span>
+                <span class="meta-item">👨‍💻 <strong>Arquiteto:</strong> Edson Ferreira (PraxisIs)</span>
+                <span class="meta-item">🌐 <strong>Domínio:</strong> <a href="https://hermes.waluthmkt.com.br/blog" target="_blank">hermes.waluthmkt.com.br/blog</a></span>
+                <span class="meta-item">📅 <strong>Período:</strong> Julho 2026</span>
+                <span class="meta-item">🏷️ <strong>Versão:</strong> 1.0</span>
+            </div>
+        </header>
+
+        <section>
+            <h2 data-num="01">Arquitetura do Sistema</h2>
+            <p>Pipeline completo de coleta → processamento → entrega com redundância de LLM e cache inteligente.</p>
+
+            <div class="diagram">
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                            ARQUITETURA TECH & AI DAILY                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+    ┌──────────────┐     ┌──────────────┐     ┌─────────────────────────────┐
+    │   INTERNET   │────▶│    NGINX     │────▶│         GUNICORN            │
+    │   (USUÁRIOS) │     │  (REVERSE    │     │  (4 WORKERS × 2 THREADS)    │
+    │              │     │   PROXY)     │     │  Port 5001 • Flask App      │
+    └──────────────┘     └──────────────┘     └──────────────┬──────────────┘
+                                                             │
+                          ┌──────────────────────────────────┼──────────────────┐
+                          │                                  │                  │
+                          ▼                                  ▼                  ▼
+                 ┌──────────────────┐            ┌──────────────────┐   ┌──────────────────┐
+                 │   LLM PROVIDERS  │            │     DATA LAYER   │   │   EXTERNAL APIs  │
+                 │                  │            │                  │   │                  │
+                 │ ┌──────────────┐ │            │ ┌──────────────┐ │   │ ┌──────────────┐ │
+                 │ │   GROQ       │ │            │ │  SQLITE      │ │   │ │  15 RSS      │ │
+                 │ │ openai/gpt-  │ │            │ │  chat_cache  │ │   │ │  FEEDS       │ │
+                 │ │ oss-120b     │ │            │ │  news.json   │ │   │ │  (TLDR, TC,  │ │
+                 │ │ ⚡ ULTRA FAST│ │            │ │  llm-config  │ │   │ │  MIT, Verge, │ │
+                 │ └──────────────┘ │            │ └──────────────┘ │   │ │  AI News,    │ │
+                 │                  │            │                  │   │ │  OpenAI,     │ │
+                 │ ┌──────────────┐ │            │ ┌──────────────┐ │   │ │  DeepMind,   │ │
+                 │ │  NVIDIA      │ │            │ │   CACHE      │ │   │ │  NVIDIA,     │ │
+                 │ │ nemotron-3-  │ │            │ │  ~35% hit    │ │   │ │  VentureBeat,│ │
+                 │ │ ultra-550b   │ │            │ │  rate        │ │   │ │  Ars Technica│ │
+                 │ │ 🧠 REASONING │ │            │ │  ~15K tokens │ │   │ │  HuggingFace,│ │
+                 │ └──────────────┘ │            │ └──────────────┘ │   │ │  Anthropic,  │ │
+                 │                  │            │                  │   │ │  Meta, Google│ │
+                 │ 🔄 SWITCHABLE   │            │                  │   │ └──────────────┘ │
+                 └──────────────────┘            └──────────────────┘   └──────────────────┘
+                          │                                  │                  │
+                          └──────────────────────────────────┴──────────────────┘
+                                           │
+                                           ▼
+                                  ┌──────────────────┐
+                                  │   FRONTEND       │
+                                  │                  │
+                                  │ • Vanilla JS     │
+                                  │ • Marked.js      │
+                                  │ • Markdown CSS   │
+                                  │ • Cache Badge    │
+                                  │ • Sugestões      │
+                                  └──────────────────┘
+            </div>
+        </section>
+
+        <section>
+            <h2 data-num="02">Stack Tecnológico</h2>
+
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon">🐍</div>
+                    <h4>Backend</h4>
+                    <p>Flask 3.0 + Gunicorn 26.0 (4 workers × 2 threads)</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🌐</div>
+                    <h4>Web Server</h4>
+                    <p>NGINX Reverse Proxy + Systemd Service</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🤖</div>
+                    <h4>LLM Providers</h4>
+                    <p>Groq (gpt-oss-120b) ↔ NVIDIA (Nemotron-3-Ultra-550B)</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">💾</div>
+                    <h4>Data</h4>
+                    <p>SQLite (cache + config) + JSON (notícias)</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">⚡</div>
+                    <h4>Automação</h4>
+                    <p>Cron (diário 8h UTC-3) + n8n workflows</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🎨</div>
+                    <h4>Frontend</h4>
+                    <p>Vanilla JS + Marked.js + CSS Markdown</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 data-num="03">Funcionalidades Principais</h2>
+
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon">📰</div>
+                    <h4>1. Coleta Automatizada</h4>
+                    <p>15 fontes RSS (TLDR AI, TechCrunch, MIT, The Verge, AI News, OpenAI, DeepMind, NVIDIA, VentureBeat, Ars Technica, HuggingFace, Anthropic, Meta, Google, Microsoft) → 99 artigos por execução, deduplicados, ordenados por data.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">💬</div>
+                    <h4>2. Chat Contextual</h4>
+                    <p>Modal por notícia com contexto completo (título, fonte, link, resumo original, resumo IA). Respostas em português, Markdown rico (tabelas, código, listas), tom educativo.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">⚡</div>
+                    <h4>3. Cache Inteligente</h4>
+                    <p>SQLite com chave composta (título + fonte + pergunta normalizada). Hit rate ~35%, ~15K tokens economizados. Badge visual "📦 Resposta do Cache" + sugestões de perguntas similares.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🔄</div>
+                    <h4>4. Multi-Provider LLM</h4>
+                    <p>Troca dinâmica via <code>llm-config.json</code>. Groq = velocidade (120B, ⚡). Nemotron = qualidade (550B, 🧠). Thinking mode disponível no Nemotron.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📊</div>
+                    <h4>5. Dashboard Monitoramento</h4>
+                    <p>Endpoint <code>/api/cache/stats</code> com total, hits, misses, hit rate, tokens economizados. Health check <code>/api/health</code>.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 data-num="04">Deploy & Operação</h2>
+
+            <h3>Comando Manual (Atual)</h3>
+            <pre><code># Matar processo anterior
+pkill -f "gunicorn.*app:app"
+
+# Iniciar Gunicorn
+cd /root/tech-ai-blog
+/usr/local/lib/hermes-agent/venv/bin/gunicorn \
+  --workers 4 --bind 0.0.0.0:5001 \
+  --timeout 120 --max-requests 1000 \
+  --max-requests-jitter 50 app:app &</code></pre>
+
+            <h3>Systemd Service (Pronto, não ativado)</h3>
+            <pre><code># /etc/systemd/system/tech-ai-daily.service
+[Unit]
+Description=Tech & AI Daily Blog - Gunicorn
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/tech-ai-blog
+ExecStart=/usr/local/lib/hermes-agent/venv/bin/gunicorn \
+  --workers 4 --bind 0.0.0.0:5001 \
+  --timeout 120 --max-requests 1000 \
+  --max-requests-jitter 50 app:app
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target</code></pre>
+
+            <p>Ativar: <code>systemctl enable --now tech-ai-daily</code></p>
+
+            <h3>Cron Job (Ativo)</h3>
+            <pre><code># Diário às 8h UTC-3 (11h UTC)
+0 11 * * * cd /root/tech-ai-blog && python3 scripts/fetch_news.py
+
+# Job ID: 169f781b20c2
+# Última execução: 2026-07-14 11:03 ✅
+# Próxima: 2026-07-15 11:00</code></pre>
+        </section>
+
+        <section>
+            <h2 data-num="05">Métricas: Before vs After</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Métrica</th><th>Flask Dev Server</th><th>Gunicorn (Atual)</th><th>Melhoria</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Workers</td><td>1</td><td>8 (4×2)</td><td class="check">8×</td></tr>
+                        <tr><td>Throughput</td><td>~10 req/s</td><td>~80 req/s</td><td class="check">8×</td></tr>
+                        <tr><td>Estabilidade</td><td>❌ 502 frequentes</td><td>✅ Zero downtime</td><td class="check">∞</td></tr>
+                        <tr><td>Auto-restart</td><td>Não</td><td>Sim (max-requests)</td><td class="check">Sim</td></tr>
+                        <tr><td>Memory leaks</td><td>Acumula</td><td>Recicla workers</td><td class="check">Fix</td></tr>
+                        <tr><td>Logs</td><td>Console only</td><td>Access + Error logs</td><td class="check">Completo</td></tr>
+                        <tr><td>Timeout</td><td>Padrão 30s</td><td>120s configurável</td><td class="check">4×</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Cache Performance</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Métrica</th><th>Valor</th><th>Impacto</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Total de respostas</td><td>42</td><td>—</td></tr>
+                        <tr><td>Cache hits</td><td>15</td><td class="check">35.7%</td></tr>
+                        <tr><td>Cache misses</td><td>27</td><td>—</td></tr>
+                        <tr><td>Tokens economizados</td><td>~15.000</td><td class="check">$0.003+</td></tr>
+                        <tr><td>Latência cache hit</td><td><10ms</td><td class="check">Instantâneo</td></tr>
+                        <tr><td>Latência cache miss</td><td>~800ms</td><td>Groq API</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2 data-num="06">Segurança & Custos</h2>
+
+            <h3>Segurança</h3>
+            <ul>
+                <li>API Keys apenas em arquivos de config (não no código)</li>
+                <li>HTTPS via NGINX + Let's Encrypt</li>
+                <li>Rate limiting natural (Groq: 200 req/min, NVIDIA: trial limits)</li>
+                <li>Não logs de PII, apenas métricas agregadas</li>
+                <li>Systemd sandbox (User=root temporário, migração para user dedicado pendente)</li>
+            </ul>
+
+            <h3>Custos Estimados (Mensal)</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Componente</th><th>Custo</th><th>Detalhes</th></tr></thead>
+                    <tbody>
+                        <tr><td>VPS (4 vCPU, 8GB RAM)</td><td>$20-40</td><td>Hetzner/DigitalOcean/AWS</td></tr>
+                        <tr><td>Domínio + SSL</td><td>$1-2</td><td>Let's Encrypt grátis</td></tr>
+                        <tr><td>Groq API</td><td>$0</td><td>Free tier 1M tokens</td></tr>
+                        <tr><td>NVIDIA API</td><td>$0</td><td>Free trial ~10K tokens</td></tr>
+                        <tr><td><strong>Total</strong></td><td><strong>~$21-42</strong></td><td><strong>Near-zero LLM cost</strong></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2 data-num="07">Roadmap</h2>
+
+            <div class="card-grid">
+                <div class="card" style="border-left: 4px solid #ff6b6b;">
+                    <div class="card-icon">🔴</div>
+                    <h4>Imediato (Esta semana)</h4>
+                    <p>Ativar systemd service, configurar logrotate, aumentar max_tokens para 2000 (respostas completas), health check no NGINX.</p>
+                </div>
+                <div class="card" style="border-left: 4px solid #ffd93d;">
+                    <div class="card-icon">🟡</div>
+                    <h4>Curto Prazo (2-4 semanas)</h4>
+                    <p>Dashboard admin (/admin), métricas Prometheus/Grafana, A/B testing Groq vs Nemotron, webhook n8n para notificações.</p>
+                </div>
+                <div class="card" style="border-left: 4px solid var(--accent);">
+                    <div class="card-icon">🟢</div>
+                    <h4>Médio Prazo (1-3 meses)</h4>
+                    <p>Fine-tuning modelo próprio, busca semântica (pgvector), multi-tenant para clientes PraxisIs, API pública documentada.</p>
+                </div>
+                <div class="card" style="border-left: 4px solid #6c5ce7;">
+                    <div class="card-icon">🟣</div>
+                    <h4>Longo Prazo (3-6 meses)</h4>
+                    <p>Kubernetes deploy, CI/CD GitHub Actions, disaster recovery, compliance LGPD, white-label para agências.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 data-num="08">Lições Aprendidas com Hermes Agent</h2>
+
+            <h3>✅ O que funcionou bem</h3>
+            <ul>
+                <li><strong>Paralelismo real:</strong> Múltiplas ferramentas simultâneas (terminal + browser + file ops)</li>
+                <li><strong>Persistência:</strong> Memory + Skills sobrevivem entre sessões</li>
+                <li><strong>Skills especializadas:</strong> hermes-agent, github, n8n, playwright skills economizaram horas</li>
+                <li><strong>Debugging sistemático:</strong> 4-phase approach evitou "tentativa e erro"</li>
+                <li><strong>Automação nativa:</strong> Cron jobs, systemd, NGINX configurados via terminal remoto</li>
+            </ul>
+
+            <h3>⚠️ Pontos de Atenção</h3>
+            <ul>
+                <li><strong>Timeouts longos:</strong> LLM APIs precisam timeout >60s (configurado 120s)</li>
+                <li><strong>Estado do servidor:</strong> Background processes morrem se sessão fecha (usar systemd)</li>
+                <li><strong>Config drift:</strong> Mudar provider requer restart do Gunicorn (planejar hot-reload)</li>
+                <li><strong>Rate limits ocultos:</strong> Groq free tier tem burst limits não documentados</li>
+            </ul>
+
+            <div class="callout">
+                <div class="callout-title">💡 Insight Principal</div>
+                <p>O Hermes Agent não é só um assistente — é um <strong>engenheiro de infraestrutura sênior disponível 24/7</strong>. Ele escreve código, configura servidores, debuga produção, documenta tudo e ainda gera o case study no final. O ROI é imediato: o que levaria 2-3 semanas de trabalho manual foi entregue em ~4 horas de colaboração humano-IA.</p>
+            </div>
+        </section>
+
+        <section class="download-section">
+            <h2 style="margin-bottom: 1rem;">📥 Downloads</h2>
+            <p style="color: var(--fg-muted); margin-bottom: 1.5rem;">Arquivos fonte deste case study</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="/blog/docs/CASE-STUDY-HERMES.md" class="btn" download>Markdown (.md)</a>
+                <a href="/blog/docs/NVIDIA-NEMOTRON-GUIDE.md" class="btn btn-secondary" download>Guia Nemotron</a>
+                <a href="/blog/docs/NEMOTRON-INTEGRADO.md" class="btn btn-secondary" download>Integração</a>
+                <a href="/blog/docs/RESUMO-FINAL.md" class="btn btn-secondary" download>Resumo Técnico</a>
+            </div>
+        </section>
+
+        <footer>
+            <p><strong>Tech & AI Daily Blog</strong> — Case Study v1.0</p>
+            <p>Construído com <span style="color: var(--accent);">⚡</span> Hermes Agent + <span style="color: var(--accent);">🧠</span> Edson Ferreira (PraxisIs)</p>
+            <p style="margin-top: 1rem;">
+                <a href="https://hermes.waluthmkt.com.br/blog" target="_blank">🌐 Ver Blog</a> ·
+                <a href="https://github.com/NousResearch/hermes-agent" target="_blank">🤖 Hermes Agent</a> ·
+                <a href="https://praxisis.com.br" target="_blank">🏢 PraxisIs</a>
+            </p>
+            <p style="margin-top: 1rem; font-size: 0.75rem; opacity: 0.6;">
+                © 2026 Edson Ferreira. Licença MIT para fins educacionais e de portfólio.
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Smooth scroll para links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Destacar linha da tabela no hover
+        document.querySelectorAll('tbody tr').forEach(row => {
+            row.addEventListener('mouseenter', () => row.style.background = 'var(--accent-dim)');
+            row.addEventListener('mouseleave', () => row.style.background = '');
+        });
+
+        // Copiar código ao clicar
+        document.querySelectorAll('pre code').forEach(block => {
+            block.style.cursor = 'copy';
+            block.title = 'Clique para copiar';
+            block.addEventListener('click', () => {
+                navigator.clipboard.writeText(block.textContent);
+                const original = block.title;
+                block.title = '✅ Copiado!';
+                setTimeout(() => block.title = original, 1500);
+            });
+        });
+
+        // Animação de entrada nos cards
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

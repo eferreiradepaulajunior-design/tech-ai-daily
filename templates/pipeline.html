@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pipeline Visual - Central de Comando</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #0a0f1a;
+            --bg-secondary: #111827;
+            --bg-tertiary: #1a1f2e;
+            --bg-card: #151d2c;
+            --border: #2a3448;
+            --border-light: #374151;
+            --fg-primary: #f1f5f9;
+            --fg-secondary: #94a3b8;
+            --fg-muted: #64748b;
+            --accent: #00d4aa;
+            --accent-dim: #00d4aa22;
+            --accent-strong: #00ffcc;
+            --warning: #fbbf24;
+            --danger: #ef4444;
+            --info: #3b82f6;
+            --purple: #a855f7;
+            --pink: #ec4899;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+            --shadow-lg: 0 12px 40px rgba(0,0,0,0.5);
+            --shadow-glow: 0 0 30px rgba(0, 212, 170, 0.15);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideInRight { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--fg-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: 
+                radial-gradient(ellipse 80% 50% at 50% -20%, var(--accent-dim), transparent),
+                radial-gradient(circle at 20% 80%, #a855f722, transparent),
+                radial-gradient(circle at 80% 20%, #ec489922, transparent);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-secondary); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+        .header {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 1.25rem 2rem;
+            background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-tertiary) 100%);
+            border-bottom: 1px solid var(--border);
+            position: sticky; top: 0; z-index: 100;
+            backdrop-filter: blur(20px);
+        }
+
+        .logo { display: flex; align-items: center; gap: 0.75rem; font-size: 1.5rem; font-weight: 800;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--purple) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+        .logo-icon { width: 40px; height: 40px; background: linear-gradient(135deg, var(--accent) 0%, var(--purple) 100%);
+            border-radius: 12px; display: flex; align-items: center; justify-content: center; animation: float 3s ease-in-out infinite; }
+
+        .header-actions { display: flex; align-items: center; gap: 1rem; }
+
+        .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.625rem 1.25rem;
+            border-radius: var(--radius-md); font-weight: 600; font-size: 0.875rem; cursor: pointer;
+            transition: var(--transition); border: none; text-decoration: none; }
+
+        .btn-primary { background: linear-gradient(135deg, var(--accent) 0%, #00b894 100%); color: var(--bg-primary); box-shadow: 0 4px 20px rgba(0, 212, 170, 0.3); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0, 212, 170, 0.4); }
+        .btn-primary:active { transform: translateY(0); }
+
+        .btn-secondary { background: var(--bg-tertiary); color: var(--fg-primary); border: 1px solid var(--border); }
+        .btn-secondary:hover { background: var(--border); border-color: var(--accent); }
+
+        .btn-ghost { background: transparent; color: var(--fg-secondary); }
+        .btn-ghost:hover { color: var(--accent); }
+
+        .status-indicator { display: flex; align-items: center; gap: 0.5rem; padding: 0.375rem 0.875rem;
+            background: var(--accent-dim); border: 1px solid var(--accent); border-radius: 999px;
+            font-size: 0.75rem; font-weight: 600; color: var(--accent); }
+
+        .status-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
+
+        .main { padding: 2rem; max-width: 1600px; margin: 0 auto; }
+
+        .page-header { margin-bottom: 2rem; animation: fadeInUp 0.6s ease; }
+        .page-title { display: flex; align-items: center; gap: 1rem; font-size: 2rem; font-weight: 800;
+            background: linear-gradient(135deg, var(--fg-primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .page-subtitle { color: var(--fg-secondary); margin-top: 0.5rem; font-size: 1.1rem; }
+
+        .stats-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 2rem; animation: fadeInUp 0.6s ease 0.1s both; }
+
+        .stat-card { background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-tertiary) 100%); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem; display: flex; align-items: center; gap: 1rem; transition: var(--transition); position: relative; overflow: hidden; }
+        .stat-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--purple), var(--pink)); opacity: 0; transition: var(--transition); }
+        .stat-card:hover::before { opacity: 1; }
+        .stat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--accent); }
+
+        .stat-icon { width: 48px; height: 48px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; }
+        .stat-icon.tasks { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: white; }
+        .stat-icon.ideas { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: var(--bg-primary); }
+        .stat-icon.published { background: linear-gradient(135deg, var(--accent), #00b894); color: var(--bg-primary); }
+        .stat-icon.cron { background: linear-gradient(135deg, #a855f7, #8b5cf6); color: white; }
+
+        .stat-content { display: flex; flex-direction: column; gap: 0.25rem; }
+        .stat-value { font-size: 2rem; font-weight: 800; color: var(--fg-primary); line-height: 1; }
+        .stat-label { font-size: 0.8rem; color: var(--fg-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+
+        .pipeline-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.25rem; margin-bottom: 2rem; }
+        @media (max-width: 1400px) { .pipeline-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 900px) { .pipeline-grid { grid-template-columns: 1fr; } }
+
+        .column { background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-tertiary) 100%); border: 1px solid var(--border); border-radius: var(--radius-lg); display: flex; flex-direction: column; min-height: 600px; transition: var(--transition); position: relative; }
+        .column:hover { border-color: var(--border-light); }
+
+        .column-header { padding: 1.25rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; background: var(--bg-tertiary); border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+        .column-title { display: flex; align-items: center; gap: 0.75rem; font-weight: 700; font-size: 1rem; }
+        .column-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; }
+        .column-icon.ideas { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: var(--bg-primary); }
+        .column-icon.pesquisa { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: white; }
+        .column-icon.rascunhos { background: linear-gradient(135deg, #a855f7, #8b5cf6); color: white; }
+        .column-icon.review { background: linear-gradient(135deg, #ec4899, #db2777); color: white; }
+        .column-icon.publicado { background: linear-gradient(135deg, var(--accent), #00b894); color: var(--bg-primary); }
+
+        .column-count { background: var(--bg-primary); color: var(--fg-secondary); padding: 0.25rem 0.625rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+
+        .task-list { flex: 1; padding: 1rem; overflow-y: auto; min-height: 400px; }
+        .task-list::-webkit-scrollbar { width: 6px; }
+        .task-list::-webkit-scrollbar-track { background: transparent; }
+        .task-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        .task-list::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+        .task-card { background: var(--bg-tertiary); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1rem; margin-bottom: 0.75rem; transition: var(--transition); cursor: grab; position: relative; animation: slideInRight 0.3s ease backwards; }
+        .task-card:hover { border-color: var(--accent); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+        .task-card.dragging { opacity: 0.5; cursor: grabbing; }
+        .task-card.drag-over { border-color: var(--accent); background: var(--accent-dim); }
+
+        .task-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.5rem; }
+        .task-title { font-weight: 600; font-size: 0.9rem; color: var(--fg-primary); line-height: 1.4; flex: 1; }
+        .task-meta { display: flex; align-items: center; gap: 0.5rem; font-size: 0.7rem; color: var(--fg-muted); flex-wrap: wrap; }
+
+        .task-tag { font-size: 0.65rem; padding: 0.125rem 0.5rem; border-radius: 999px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; }
+        .tag-ideia { background: #fbbf2422; color: #fbbf24; }
+        .tag-pesquisa { background: #3b82f622; color: #3b82f6; }
+        .tag-rascunho { background: #a855f722; color: #a855f7; }
+        .tag-review { background: #ec489922; color: #ec4899; }
+        .tag-publicado { background: var(--accent-dim); color: var(--accent); }
+
+        .task-category { font-size: 0.65rem; padding: 0.125rem 0.375rem; border-radius: 4px; background: var(--bg-primary); color: var(--fg-secondary); }
+
+        .task-actions { display: flex; gap: 0.375rem; opacity: 0; transition: var(--transition); }
+        .task-card:hover .task-actions { opacity: 1; }
+        .btn-icon { width: 32px; height: 32px; border-radius: 8px; background: var(--bg-tertiary); border: 1px solid var(--border); color: var(--fg-secondary); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: var(--transition); }
+        .btn-icon:hover { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
+        .btn-icon.delete:hover { background: #ef444422; border-color: #ef4444; color: #ef4444; }
+
+        .empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 200px; color: var(--fg-muted); gap: 0.5rem; }
+        .empty-state i { font-size: 2rem; opacity: 0.3; }
+
+        .fab { position: fixed; bottom: 2rem; right: 2rem; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, var(--accent) 0%, #00b894 100%); color: var(--bg-primary); border: none; box-shadow: 0 4px 20px rgba(0, 212, 170, 0.4); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; transition: var(--transition); z-index: 100; }
+        .fab:hover { transform: scale(1.1) rotate(90deg); box-shadow: 0 8px 30px rgba(0, 212, 170, 0.5); }
+
+        .toast-container { position: fixed; bottom: 2rem; left: 2rem; z-index: 1000; display: flex; flex-direction: column; gap: 0.75rem; }
+        .toast { display: flex; align-items: center; gap: 0.75rem; padding: 1rem 1.5rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-lg); animation: slideInRight 0.3s ease; }
+        .toast.success { border-left: 4px solid var(--accent); }
+        .toast.error { border-left: 4px solid var(--danger); }
+        .toast.info { border-left: 4px solid var(--info); }
+        .toast.hide { animation: fadeInUp 0.3s ease reverse forwards; }
+
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); z-index: 1000; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: var(--transition); }
+        .modal-overlay.open { opacity: 1; visibility: visible; }
+        .modal { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 0; max-width: 500px; width: 90%; max-height: 90vh; overflow-y: auto; transform: scale(0.95); transition: var(--transition); }
+        .modal-overlay.open .modal { transform: scale(1); }
+        .modal-header { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem; border-bottom: 1px solid var(--border); }
+        .modal-title { font-size: 1.125rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
+        .modal-close { width: 36px; height: 36px; border-radius: 8px; background: var(--bg-tertiary); border: 1px solid var(--border); color: var(--fg-secondary); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: var(--transition); }
+        .modal-close:hover { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
+        .modal-body { padding: 1.25rem; }
+        .form-group { margin-bottom: 1.25rem; }
+        .form-label { display: block; margin-bottom: 0.5rem; font-size: 0.875rem; font-weight: 500; color: var(--fg-primary); }
+        .form-input, .form-select, .form-textarea { width: 100%; padding: 0.875rem 1rem; background: var(--bg-primary); border: 1px solid var(--border); border-radius: 10px; color: var(--fg-primary); font-size: 1rem; font-family: inherit; transition: all 0.2s; }
+        .form-input:focus, .form-select:focus, .form-textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
+        .form-input::placeholder { color: var(--fg-muted); }
+        .form-textarea { min-height: 100px; resize: vertical; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .form-actions { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem; }
+        .modal-footer { padding: 1.25rem; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 0.75rem; }
+
+        /* Toast animations */
+        .toast { animation: slideInRight 0.3s ease; }
+        .toast.hide { animation: fadeInUp 0.3s ease reverse forwards; }
+
+        /* Drag states */
+        .task-list.drag-over { border-color: var(--accent); background: var(--accent-dim); border-radius: var(--radius-md); }
+        .task-card.dragging { opacity: 0.5; cursor: grabbing; }
+        .task-card.drag-over { border-color: var(--accent); background: var(--accent-dim); }
+
+        /* Loading spinner */
+        .spinner { width: 20px; height: 20px; border: 2px solid transparent; border-top-color: currentColor; border-radius: 50%; animation: spin 0.8s linear infinite; }
+
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon"><i class="fas fa-diagram-project"></i></div>
+            <span>Pipeline</span>
+        </div>
+        <div class="header-actions">
+            <div class="status-indicator">
+                <div class="status-dot"></div>
+                <span>Online</span>
+            </div>
+            <button class="btn btn-ghost" title="Atualizar" onclick="loadTasks()"><i class="fas fa-sync-alt"></i></button>
+            <button class="btn btn-primary" id="fabNewTask"><i class="fas fa-plus"></i></button>
+        </div>
+    </header>
+
+    <!-- Main -->
+    <main class="main">
+        <div class="page-header">
+            <div class="page-title">
+                <i class="fas fa-diagram-project"></i>
+                Pipeline Visual
+            </div>
+            <p class="page-subtitle">Gerencie suas tarefas de conteúdo com Kanban visual</p>
+        </div>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="stat-icon tasks"><i class="fas fa-tasks"></i></div>
+                <div class="stat-content">
+                    <div class="stat-value" id="statTasks">0</div>
+                    <div class="stat-label">Tarefas Ativas</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon ideas"><i class="fas fa-lightbulb"></i></div>
+                <div class="stat-content">
+                    <div class="stat-value" id="statIdeas">0</div>
+                    <div class="stat-label">Ideias</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon published"><i class="fas fa-rocket"></i></div>
+                <div class="stat-content">
+                    <div class="stat-value" id="statPublished">0</div>
+                    <div class="stat-label">Publicados</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon cron"><i class="fas fa-clock"></i></div>
+                <div class="stat-content">
+                    <div class="stat-value" id="statCron">2</div>
+                    <div class="stat-label">Crons Ativos</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pipeline Grid -->
+        <div class="pipeline-grid" id="pipelineGrid"></div>
+    </main>
+
+    <!-- FAB Mobile -->
+    <button class="fab" id="fabNewTask" aria-label="Nova tarefa"><i class="fas fa-plus"></i></button>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Modal Nova Tarefa -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title"><i class="fas fa-plus-circle"></i> Nova Tarefa</h3>
+                <button class="modal-close" id="modalClose" aria-label="Fechar"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="taskForm">
+                <input type="hidden" id="taskId">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="form-label" for="taskTitle">Título *</label>
+                        <input type="text" class="form-input" id="taskTitle" placeholder="Título da tarefa..." required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="taskColumn">Coluna *</label>
+                            <select class="form-select" id="taskColumn" required>
+                                <option value="ideias">💡 Ideias</option>
+                                <option value="pesquisa">🔍 Pesquisa</option>
+                                <option value="rascunhos">✍️ Rascunhos</option>
+                                <option value="review">🔍 Review</option>
+                                <option value="publicado">🚀 Publicado</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="taskCategory">Categoria</label>
+                            <select class="form-select" id="taskCategory">
+                                <option value="">Selecione...</option>
+                                <option value="Artigo">📝 Artigo</option>
+                                <option value="Vídeo">🎥 Vídeo</option>
+                                <option value="Newsletter">📧 Newsletter</option>
+                                <option value="Social">📱 Social Media</option>
+                                <option value="Curso">🎓 Curso</option>
+                                <option value="Outro">📦 Outro</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="taskDescription">Descrição</label>
+                        <textarea class="form-textarea" id="taskDescription" placeholder="Descreva a tarefa, objetivos, referências..."></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="btnCancelModal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Salvar Tarefa</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // ==================== CONFIG ====================
+        const COLUMNS = [
+            { id: 'ideias', label: '💡 Ideias', icon: 'fa-lightbulb', color: '#fbbf24' },
+            { id: 'pesquisa', label: '🔍 Pesquisa', icon: 'fa-search', color: '#3b82f6' },
+            { id: 'rascunhos', label: '✍️ Rascunhos', icon: 'fa-pen', color: '#a855f7' },
+            { id: 'review', label: '🔍 Review', icon: 'fa-search', color: '#ec4899' },
+            { id: 'publicado', label: '🚀 Publicado', icon: 'fa-rocket', color: '#00d4aa' }
+        ];
+
+        let tasks = [];
+        let draggedTask = null;
+
+        // ==================== API ====================
+        async function api(endpoint, options = {}) {
+            const res = await fetch(`/api${endpoint}`, {
+                headers: { 'Content-Type': 'application/json', ...options.headers },
+                ...options
+            });
+            if (!res.ok) throw new Error(await res.text());
+            return res.json();
+        }
+
+        // ==================== TOAST ====================
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => { toast.classList.add('hide'); setTimeout(() => toast.remove(), 300); }, 4000);
+        }
+
+        // ==================== UTILS ====================
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function formatDate(iso) {
+            if (!iso) return '';
+            const d = new Date(iso);
+            return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+        }
+
+        function adjustColor(color, amount) {
+            const hex = color.replace('#', '');
+            const num = parseInt(hex, 16);
+            const r = Math.max(0, Math.min(255, (num >> 16) + amount));
+            const g = Math.max(0, Math.min(255, ((num >> 8) & 0x00FF) + amount));
+            const b = Math.max(0, Math.min(255, (num & 0x0000FF) + amount));
+            return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+        }
+
+        // ==================== API OPERATIONS ====================
+        async function loadTasks() {
+            try {
+                const data = await api('/tasks');
+                tasks = data.tasks || [];
+                renderColumns();
+                updateStats();
+            } catch (e) {
+                console.error('Erro ao carregar tarefas:', e);
+                showToast('Erro ao carregar tarefas', 'error');
+            }
+        }
+
+        async function createTask(data) {
+            const res = await api('/tasks', { method: 'POST', body: JSON.stringify(data) });
+            tasks.push(res.task);
+            renderColumns();
+            updateStats();
+            showToast('Tarefa criada!', 'success');
+        }
+
+        async function updateTask(id, data) {
+            const res = await api(`/tasks/${id}`, { method: 'PUT', body: JSON.stringify(data) });
+            const idx = tasks.findIndex(t => t.id === id);
+            if (idx >= 0) tasks[idx] = res.task;
+            renderColumns();
+            updateStats();
+            showToast('Tarefa atualizada!', 'success');
+        }
+
+        async function deleteTask(id) {
+            if (!confirm('Excluir esta tarefa?')) return;
+            await api(`/tasks/${id}`, { method: 'DELETE' });
+            tasks = tasks.filter(t => t.id !== id);
+            renderColumns();
+            updateStats();
+            showToast('Tarefa excluída', 'success');
+        }
+
+        async function moveTask(id, newColumn) {
+            const task = tasks.find(t => t.id === id);
+            if (!task || task.column === newColumn) return;
+            await updateTask(id, { column: newColumn });
+        }
+
+        // ==================== RENDER ====================
+        function renderColumns() {
+            const grid = document.getElementById('pipelineGrid');
+            grid.innerHTML = '';
+
+            COLUMNS.forEach((col, idx) => {
+                const columnTasks = tasks.filter(t => t.column === col.id);
+                const columnEl = document.createElement('div');
+                columnEl.className = 'column';
+                columnEl.dataset.column = col.id;
+                columnEl.style.animationDelay = `${idx * 0.1}s`;
+                columnEl.innerHTML = `
+                    <div class="column-header">
+                        <div class="column-title">
+                            <div class="column-icon ${col.id}" style="background: linear-gradient(135deg, ${col.color}, ${adjustColor(col.color, -20)})">
+                                <i class="fas ${col.icon}"></i>
+                            </div>
+                            ${col.label}
+                        </div>
+                        <span class="column-count" id="count-${col.id}">${columnTasks.length}</span>
+                    </div>
+                    <div class="task-list" id="list-${col.id}" data-column="${col.id}"></div>
+                `;
+                grid.appendChild(columnEl);
+            });
+
+            renderTasks();
+            setupDragDrop();
+        }
+
+        function renderTasks() {
+            COLUMNS.forEach(col => {
+                const list = document.getElementById(`list-${col.id}`);
+                const columnTasks = tasks.filter(t => t.column === col.id);
+                list.innerHTML = columnTasks.length === 0 ? `
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <span>Arraste uma tarefa para cá</span>
+                    </div>
+                ` : columnTasks.map(task => createTaskElement(task)).join('');
+            });
+        }
+
+        function createTaskElement(task) {
+            const el = document.createElement('div');
+            el.className = 'task-card';
+            el.draggable = true;
+            el.dataset.id = task.id;
+            el.style.animationDelay = `${Math.random() * 0.2}s`;
+
+            const tags = task.category ? `<span class="task-tag tag-${task.category.toLowerCase().replace(/[^a-z]/g, '')}">${task.category}</span>` : '';
+
+            el.innerHTML = `
+                <div class="task-header">
+                    <h4 class="task-title">${escapeHtml(task.title)}</h4>
+                    <div class="task-actions">
+                        <button class="btn-icon" onclick="editTask('${task.id}')" title="Editar"><i class="fas fa-edit"></i></button>
+                        <button class="btn-icon delete" onclick="deleteTask('${task.id}')" title="Excluir"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+                ${task.description ? `<p style="font-size:0.8rem;color:var(--fg-muted);margin-bottom:0.5rem;line-height:1.5;">${escapeHtml(task.description)}</p>` : ''}
+                <div class="task-meta">
+                    ${tags}
+                    <span class="task-category">${formatDate(task.createdAt)}</span>
+                </div>
+            `;
+            return el;
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function formatDate(iso) {
+            if (!iso) return '';
+            const d = new Date(iso);
+            return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+        }
+
+        function adjustColor(color, amount) {
+            const hex = color.replace('#', '');
+            const num = parseInt(hex, 16);
+            const r = Math.max(0, Math.min(255, (num >> 16) + amount));
+            const g = Math.max(0, Math.min(255, ((num >> 8) & 0x00FF) + amount));
+            const b = Math.max(0, Math.min(255, (num & 0x0000FF) + amount));
+            return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+        }
+
+        // ==================== STATS ====================
+        function updateStats() {
+            document.getElementById('statTasks').textContent = tasks.filter(t => t.column !== 'publicado').length;
+            document.getElementById('statIdeas').textContent = tasks.filter(t => t.column === 'ideias').length;
+            document.getElementById('statPublished').textContent = tasks.filter(t => t.column === 'publicado').length;
+            document.getElementById('statCron').textContent = 2;
+
+            COLUMNS.forEach(col => {
+                const el = document.getElementById(`count-${col.id}`);
+                if (el) el.textContent = tasks.filter(t => t.column === col.id).length;
+            });
+        }
+
+        // ==================== MODAL ====================
+        const modalOverlay = document.getElementById('modalOverlay');
+        const taskForm = document.getElementById('taskForm');
+
+        function openModal(task = null) {
+            taskForm.reset();
+            document.getElementById('taskId').value = task?.id || '';
+            if (task) {
+                document.getElementById('taskTitle').value = task.title;
+                document.getElementById('taskColumn').value = task.column;
+                document.getElementById('taskCategory').value = task.category || '';
+                document.getElementById('taskDescription').value = task.description || '';
+                document.querySelector('.modal-title').innerHTML = '<i class="fas fa-edit"></i> Editar Tarefa';
+            } else {
+                document.querySelector('.modal-title').innerHTML = '<i class="fas fa-plus-circle"></i> Nova Tarefa';
+            }
+            modalOverlay.classList.add('open');
+            document.getElementById('taskTitle').focus();
+        }
+
+        function closeModal() {
+            modalOverlay.classList.remove('open');
+        }
+
+        modalOverlay.addEventListener('click', e => { if (e.target === modalOverlay) closeModal(); });
+        document.getElementById('modalClose').addEventListener('click', closeModal);
+        document.getElementById('btnCancelModal').addEventListener('click', closeModal);
+        document.getElementById('fabNewTask').addEventListener('click', () => openModal());
+
+        taskForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('taskId').value;
+            const data = {
+                title: document.getElementById('taskTitle').value.trim(),
+                column: document.getElementById('taskColumn').value,
+                category: document.getElementById('taskCategory').value,
+                description: document.getElementById('taskDescription').value.trim()
+            };
+            if (!data.title) return showToast('Título é obrigatório', 'error');
+
+            try {
+                if (id) await updateTask(id, data);
+                else await createTask(data);
+                closeModal();
+            } catch (e) {
+                showToast('Erro ao salvar: ' + e.message, 'error');
+            }
+        });
+
+        // ==================== DRAG & DROP ====================
+        function setupDragDrop() {
+            document.querySelectorAll('.task-list').forEach(list => {
+                list.addEventListener('dragover', e => {
+                    e.preventDefault();
+                    list.classList.add('drag-over');
+                });
+                list.addEventListener('dragleave', () => list.classList.remove('drag-over'));
+                list.addEventListener('drop', async e => {
+                    e.preventDefault();
+                    list.classList.remove('drag-over');
+                    const id = e.dataTransfer.getData('text/plain');
+                    const newColumn = list.dataset.column;
+                    if (id) await moveTask(id, newColumn);
+                });
+            });
+
+            document.querySelectorAll('.task-card').forEach(card => {
+                card.addEventListener('dragstart', e => {
+                    card.classList.add('dragging');
+                    e.dataTransfer.setData('text/plain', card.dataset.id);
+                    e.dataTransfer.effectAllowed = 'move';
+                });
+                card.addEventListener('dragend', () => card.classList.remove('dragging'));
+            });
+        }
+
+        // ==================== TASK ACTIONS ====================
+        window.editTask = async (id) => {
+            const task = tasks.find(t => t.id === id);
+            if (task) openModal(task);
+        };
+
+        window.deleteTask = async (id) => {
+            if (!confirm('Excluir esta tarefa?')) return;
+            await deleteTask(id);
+        };
+
+        // ==================== INIT ====================
+        async function init() {
+            await loadTasks();
+            renderColumns();
+            setupDragDrop();
+
+            document.getElementById('fabNewTask').addEventListener('click', () => openModal());
+            document.querySelector('.header .btn-ghost')?.addEventListener('click', loadTasks);
+
+            // Modal events
+            document.getElementById('modalClose').addEventListener('click', closeModal);
+            document.getElementById('btnCancelModal').addEventListener('click', closeModal);
+            modalOverlay.addEventListener('click', e => { if (e.target === modalOverlay) closeModal(); });
+
+            taskForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const id = document.getElementById('taskId').value;
+                const data = {
+                    title: document.getElementById('taskTitle').value.trim(),
+                    column: document.getElementById('taskColumn').value,
+                    category: document.getElementById('taskCategory').value,
+                    description: document.getElementById('taskDescription').value.trim()
+                };
+                if (!data.title) return showToast('Título é obrigatório', 'error');
+
+                try {
+                    if (id) await updateTask(id, data);
+                    else await createTask(data);
+                    closeModal();
+                } catch (e) {
+                    showToast('Erro ao salvar: ' + e.message, 'error');
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

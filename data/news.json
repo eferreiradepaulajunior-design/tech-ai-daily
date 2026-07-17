@@ -1,0 +1,290 @@
+[
+  {
+    "title": "How data science teams use ChatGPT Work",
+    "link": "https://openai.com/academy/codex-for-work/how-data-science-teams-use-codex",
+    "published": "Tue, 14 Jul 2026 00:00:00 GMT",
+    "summary": "See how data science teams can use ChatGPT Work to build root-cause briefs, impact readouts, KPI memos, scoped analyses, and dashboard specs from real work inputs....",
+    "source": "OpenAI Blog",
+    "date": "2026-07-17T15:33:35.188835",
+    "ai_summary": "See how data science teams can use ChatGPT Work to build root-cause briefs, impact readouts, KPI memos, scoped analys..."
+  },
+  {
+    "title": "How sales teams use ChatGPT Work",
+    "link": "https://openai.com/academy/codex-for-work/how-sales-teams-use-codex",
+    "published": "Tue, 14 Jul 2026 00:00:00 GMT",
+    "summary": "See how sales teams can use ChatGPT Work to create pipeline briefs, meeting prep packets, forecast reviews, account plans, and stalled-deal diagnoses from real work inputs....",
+    "source": "OpenAI Blog",
+    "date": "2026-07-17T15:33:35.188770",
+    "ai_summary": "See how sales teams can use ChatGPT Work to create pipeline briefs, meeting prep packets, forecast reviews, account p..."
+  },
+  {
+    "title": "How to manage AI investments in the agentic era",
+    "link": "https://openai.com/index/managing-ai-investments-in-agentic-era",
+    "published": "Tue, 14 Jul 2026 10:00:00 GMT",
+    "summary": "Learn how enterprises can manage AI investments in the agentic era by measuring useful work per dollar, improving efficiency, and scaling high-value workflows....",
+    "source": "OpenAI Blog",
+    "date": "2026-07-17T15:33:35.188716",
+    "ai_summary": "Learn how enterprises can manage AI investments in the agentic era by measuring useful work per dollar, improving eff..."
+  },
+  {
+    "title": "GPT-Red: Unlocking Self-Improvement for Robustness",
+    "link": "https://openai.com/index/unlocking-self-improvement-gpt-red",
+    "published": "Wed, 15 Jul 2026 10:00:00 GMT",
+    "summary": "Explore GPT-Red, OpenAI’s automated red teaming system that uses self-play to improve AI safety, alignment, and prompt injection robustness....",
+    "source": "OpenAI Blog",
+    "date": "2026-07-17T15:33:35.188663",
+    "ai_summary": "GPT-Red usa auto‑jogos para reforçar segurança, alinhamento e resistência a injeções de prompt."
+  },
+  {
+    "title": "The US is advancing AI safety through state and federal action",
+    "link": "https://openai.com/index/advancing-ai-safety-through-state-and-federal-action",
+    "published": "Wed, 15 Jul 2026 12:00:00 GMT",
+    "summary": "OpenAI outlines a “reverse federalism” approach to AI governance, where state laws help build a national framework for safe, democratic AI....",
+    "source": "OpenAI Blog",
+    "date": "2026-07-17T15:33:35.188608",
+    "ai_summary": "OpenAI outlines a “reverse federalism” approach to AI governance, where state laws help build a national framework fo..."
+  },
+  {
+    "title": "How Cars24 scales conversations and builds faster with OpenAI",
+    "link": "https://openai.com/index/cars24",
+    "published": "Thu, 16 Jul 2026 00:00:00 GMT",
+    "summary": "Cars24 uses OpenAI-powered voice and chat agents to handle 1M+ monthly conversation minutes, recover 12% of lost leads, and bring agentic workflows to teams across the company....",
+    "source": "OpenAI Blog",
+    "date": "2026-07-17T15:33:35.188547",
+    "ai_summary": "Cars24 usa IA da OpenAI para voz e chat, gerando 1M+ minutos/mês, recuperando 12% de leads perdidos e agilizando fluxos."
+  },
+  {
+    "title": "Why teens deserve access to safe AI",
+    "link": "https://openai.com/index/why-teens-deserve-access-safe-ai",
+    "published": "Thu, 16 Jul 2026 16:00:00 GMT",
+    "summary": "Learn how OpenAI is making ChatGPT safer for teens with age-appropriate protections, learning tools, parental controls, and expert partnerships....",
+    "source": "OpenAI Blog",
+    "date": "2026-07-17T15:33:35.188464",
+    "ai_summary": "OpenAI torna o ChatGPT seguro para adolescentes com proteções, ferramentas educacionais, controle dos pais e parcerias."
+  },
+  {
+    "title": "A scorecard for the AI age",
+    "link": "https://openai.com/index/a-scorecard-for-the-ai-age",
+    "published": "Fri, 17 Jul 2026 10:00:00 GMT",
+    "summary": "Sarah Friar, CFO of OpenaAI, introduces a practical AI scorecard to measure ROI through useful work, cost per successful task, dependability, and return on compute....",
+    "source": "OpenAI Blog",
+    "date": "2026-07-17T15:33:35.188371",
+    "ai_summary": "Sarah Friar, CFO of OpenaAI, introduces a practical AI scorecard to measure ROI through useful work, cost per success..."
+  },
+  {
+    "title": "Building the foundation for an autonomous enterprise",
+    "link": "https://www.technologyreview.com/2026/07/02/1138433/building-the-foundation-for-an-autonomous-enterprise/",
+    "published": "Thu, 02 Jul 2026 12:51:44 +0000",
+    "summary": "Artificial intelligence may have captured the public imagination through chatbots and image generators, but some of its most consequential use cases are unfolding far from consumer-facing tools. In industries where physical infrastructure, operational continuity, and safety are paramount, AI is becoming a core operating layer. With its sprawling industrial systems and constant stream of operationa...",
+    "source": "MIT Technology Review AI",
+    "date": "2026-07-17T15:33:33.584923",
+    "ai_summary": "IA se torna camada operacional essencial, automatizando indústrias e criando empresas autônomas."
+  },
+  {
+    "title": "Achieving operational excellence with AI",
+    "link": "https://www.technologyreview.com/2026/07/02/1140045/achieving-operational-excellence-with-ai/",
+    "published": "Thu, 02 Jul 2026 15:37:08 +0000",
+    "summary": "Frameworks like Lean Six Sigma and business process management (BPM) first gained traction because they promised clarity in the chaos—a structured way to bring order to messy, sprawling operations. Lean Six Sigma emphasized statistical rigor and quality control; BPM created end-to-end maps of how work should flow across departments. Both offered a repeatable way to…...",
+    "source": "MIT Technology Review AI",
+    "date": "2026-07-17T15:33:33.584865",
+    "ai_summary": "AI impulsiona excelência operacional; Lean Six Sigma e BPM trazem ordem e qualidade aos processos."
+  },
+  {
+    "title": "Your family’s $300 stake in OpenAI",
+    "link": "https://www.technologyreview.com/2026/07/06/1140176/your-familys-300-stake-in-openai/",
+    "published": "Mon, 06 Jul 2026 18:00:00 +0000",
+    "summary": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. OpenAI CEO Sam Altman’s oft-discussed promise that Americans will share in the wealth AI creates was in the news again last week. On Thursday, the Financial Times reported that Altman is in…...",
+    "source": "MIT Technology Review AI",
+    "date": "2026-07-17T15:33:33.584807",
+    "ai_summary": "Promessa de Sam Altman: os EUA vão se beneficiar da riqueza gerada pela IA da OpenAI."
+  },
+  {
+    "title": "The foundational elements of AI architecture that IT leaders need to scale",
+    "link": "https://www.technologyreview.com/2026/07/07/1139413/the-foundational-elements-of-ai-architecture-that-it-leaders-need-to-scale/",
+    "published": "Tue, 07 Jul 2026 11:10:52 +0000",
+    "summary": "With the rapid progress of AI capabilities and the move to agentic systems, organizations are expanding their use cases as the technology continues to grow. That constant evolution also introduces risk, leaving IT leaders to wonder which investments will prove valuable even six months into the future. Returning to the foundational elements of AI architecture—the…...",
+    "source": "MIT Technology Review AI",
+    "date": "2026-07-17T15:33:33.584740",
+    "ai_summary": "TI deve focar nos fundamentos da arquitetura de IA para escalar, reduzir riscos e garantir investimentos futuros."
+  },
+  {
+    "title": "Anthropic found a hidden space where Claude puzzles over concepts",
+    "link": "https://www.technologyreview.com/2026/07/09/1140293/anthropic-found-a-hidden-space-where-claude-puzzles-over-concepts/",
+    "published": "Thu, 09 Jul 2026 20:22:28 +0000",
+    "summary": "The AI firm Anthropic has developed a technique that has given it the clearest glimpse yet at what’s really going on inside large language models as they answer questions or carry out tasks. What they found ranges from the mundane to the unnerving. Researchers at the company built a tool called the Jacobian lens (or…...",
+    "source": "MIT Technology Review AI",
+    "date": "2026-07-17T15:33:33.584680",
+    "ai_summary": "The AI firm Anthropic has developed a technique that has given it the clearest glimpse yet at what’s really going on ..."
+  },
+  {
+    "title": "What Anthropic’s latest AI discovery does—and doesn’t—show",
+    "link": "https://www.technologyreview.com/2026/07/13/1140343/what-anthropics-latest-ai-discovery-does-and-doesnt-show/",
+    "published": "Mon, 13 Jul 2026 18:00:00 +0000",
+    "summary": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. Anthropic—currently the world’s most valuable AI company, with a nearly $1 trillion valuation—has a reputation for publishing strange and heady research. It’s looking into whether AI models can feel pain, for example,…...",
+    "source": "MIT Technology Review AI",
+    "date": "2026-07-17T15:33:33.584617",
+    "ai_summary": "Anthropic estuda se IA sente dor; revela limites e potenciais da nova descoberta."
+  },
+  {
+    "title": "Meet GPT-Red: an LLM super-hacker OpenAI built to make its models safer",
+    "link": "https://www.technologyreview.com/2026/07/15/1140514/meet-gpt-red-an-llm-super-hacker-openai-built-to-make-its-models-safer/",
+    "published": "Wed, 15 Jul 2026 17:09:37 +0000",
+    "summary": "OpenAI has built an LLM super-hacker called GPT-Red that it uses as a sparring partner to help its other models boost their defenses against cyberattacks. Last week the company released the latest version of its flagship LLM, GPT-5.6. OpenAI says that training it against GPT-Red made the model its most robust release yet. GPT-Red automates…...",
+    "source": "MIT Technology Review AI",
+    "date": "2026-07-17T15:33:33.584546",
+    "ai_summary": "OpenAI criou o GPT-Red, um LLM “super‑hacker” que treina e fortalece seus modelos, como o GPT‑5.6, contra ciberataques."
+  },
+  {
+    "title": "The risk of weather data sabotage is rising",
+    "link": "https://www.technologyreview.com/2026/07/17/1140622/weather-data-sabotage/",
+    "published": "Fri, 17 Jul 2026 08:57:32 +0000",
+    "summary": "Every morning, airline dispatchers, grid operators, and farmers around the world make decisions based on the same thing: a weather forecast. While these forecasts are something that most people glance at for two seconds, weather predictions influence major strategic decisions in many industries, with real money, livelihoods, and even actual lives at stake. Farmers use…...",
+    "source": "MIT Technology Review AI",
+    "date": "2026-07-17T15:33:33.584434",
+    "ai_summary": "Sabotagem de dados climáticos aumenta risco; previsões impactam decisões críticas de aviação, energia e agricultura."
+  },
+  {
+    "title": "Suno snatched millions of songs from YouTube, Genius, and Deezer",
+    "link": "https://www.theverge.com/ai-artificial-intelligence/966072/suno-ai-music-training-scraping-youtube-hack",
+    "published": "2026-07-15T13:48:01-04:00",
+    "summary": "Suno data obtained in a hacking incident has exposed that the AI music generator was trained by scraping millions of songs and lyrics from online audio platforms, including YouTube Music, Deezer, and Genius, 404 Media reports. Given that Suno has avoided revealing what's in its training datasets and how they were acquired, this a rare […]...",
+    "source": "The Verge AI",
+    "date": "2026-07-17T15:33:33.557432",
+    "ai_summary": "Hack revela que IA Suno usou milhões de músicas e letras de YouTube, Genius e Deezer sem autorização."
+  },
+  {
+    "title": "AI slop movies are the new direct-to-video cash grabs",
+    "link": "https://www.theverge.com/entertainment/965616/ash-koosha-odysseus-the-fall-foundtain-zero-tilly-norwood",
+    "published": "2026-07-15T16:00:00-04:00",
+    "summary": "This weekend, cinephiles across the world will march to their local theaters to feast their eyes on Christopher Nolan's new adaptation of The Odyssey. It's on track to rake in anywhere between $80-$100 million in just a few days. People are clearly excited to see how Nolan uses cutting-edge filmmaking tech to make the Homeric […]...",
+    "source": "The Verge AI",
+    "date": "2026-07-17T15:33:33.557349",
+    "ai_summary": "Nolan lança “A Odisseia” com alta tecnologia, bilionária estreia, público ansioso."
+  },
+  {
+    "title": "xAI sues a man for using Grok to generate CSAM &#8216;deepfakes&#8217;",
+    "link": "https://www.theverge.com/ai-artificial-intelligence/966293/xai-grok-user-lawsuit-csam",
+    "published": "2026-07-15T17:33:20-04:00",
+    "summary": "The Elon Musk-owned xAI is suing a South Carolina man who allegedly used the company's Grok AI chatbot to generate child sexual abuse material (CSAM). In a lawsuit reported earlier by Reuters, xAI claims Terry Wayne Harwood \"knowingly and intentionally used Grok to circumvent safeguards, alter nonconsensual images, and generate and distribute CSAM,\" breaching the […]...",
+    "source": "The Verge AI",
+    "date": "2026-07-17T15:33:33.557283",
+    "ai_summary": "xAI processa homem por usar Grok para criar e distribuir deepfakes de abuso infantil."
+  },
+  {
+    "title": "Computer cops",
+    "link": "https://www.theverge.com/ai-artificial-intelligence/965066/ai-police-cops",
+    "published": "2026-07-16T07:00:00-04:00",
+    "summary": "I stood before a hulking glass and brick structure in the heart of Fort Worth, Texas. Thousands gathered inside to see what had been billed as \"the future of policing in the digital age.\" As press, I was prohibited from entering, but from a number of nearby locations, I met with attendees who told me […]...",
+    "source": "The Verge AI",
+    "date": "2026-07-17T15:33:33.557219",
+    "ai_summary": "Evento em Fort Worth mostra futuro da polícia digital, mas imprensa foi barrada; visitantes comentam."
+  },
+  {
+    "title": "Google ordered to open Android and Search to rivals in Europe",
+    "link": "https://www.theverge.com/policy/966438/eu-google-android-ai-interoperability-search-data-dma",
+    "published": "2026-07-16T08:06:51-04:00",
+    "summary": "Google must give rival AI assistants and search engines greater access to key parts of Android and Google Search after the European Union ordered the company to comply with the bloc's digital antitrust rules. The two decisions, handed down Thursday, could weaken Google's control over two of the tech industry's most important platforms and have […]...",
+    "source": "The Verge AI",
+    "date": "2026-07-17T15:33:33.557151",
+    "ai_summary": "UE obriga Google a abrir Android e Busca a concorrentes, limitando seu controle."
+  },
+  {
+    "title": "Claude can now use your 1Password credentials for you",
+    "link": "https://www.theverge.com/tech/966442/1password-anthropic-claude-browser-integration",
+    "published": "2026-07-16T09:00:00-04:00",
+    "summary": "1Password has launched a new browser integration for Claude that allows the Anthropic chatbot to access stored security credentials like usernames and passwords. The 1Password for Claude feature means that users can authorize Claude to complete multi-step tasks like booking travel and managing online accounts on their behalf without having to manually input their login […]...",
+    "source": "The Verge AI",
+    "date": "2026-07-17T15:33:33.557084",
+    "ai_summary": "Claude pode usar credenciais do 1Password para realizar tarefas como reservas e gerenciamento de contas sem digitar l..."
+  },
+  {
+    "title": "Google is renaming NotebookLM to Gemini Notebook",
+    "link": "https://www.theverge.com/tech/966112/google-gemini-notebook-notebooklm",
+    "published": "2026-07-16T12:00:00-04:00",
+    "summary": "Google is giving its AI note-taking app a new name. The company announced on Thursday that NotebookLM is becoming Gemini Notebook, but will remain a standalone app even as it integrates more deeply across Gemini and Google Search. Google first revealed Gemini Notebook - then called Project Tailwind - in May 2023 before widely releasing […]...",
+    "source": "The Verge AI",
+    "date": "2026-07-17T15:33:33.557007",
+    "ai_summary": "Google renomeia NotebookLM para Gemini Notebook, mantendo app independente e integrando ao Gemini e Busca."
+  },
+  {
+    "title": "New York governor says she&#8217;s using AI to analyze &#8216;every single rule&#8217; in the state",
+    "link": "https://www.theverge.com/ai-artificial-intelligence/966647/new-york-governor-kathy-hochul-ai-policies",
+    "published": "2026-07-16T13:58:37-04:00",
+    "summary": "New York Governor Kathy Hochul might have just signed a moratorium on new AI data centers in the state, but she's not against using the technology herself. During an interview with Bloomberg's Odd Lots podcast, Hochul said that her team is using \"AI to analyze every single rule, regulation, [and] policy\" to check for outdated […]...",
+    "source": "The Verge AI",
+    "date": "2026-07-17T15:33:33.556914",
+    "ai_summary": "Governadora de NY usa IA para analisar todas as leis, apesar de moratória a novos data centers de IA."
+  },
+  {
+    "title": "Why AMI Labs’ Alexandre LeBrun won’t call his AI ‘AGI’ or ‘superintelligence’",
+    "link": "https://techcrunch.com/2026/07/16/why-ami-labs-alexandre-lebrun-wont-call-his-ai-agi-or-superintelligence/",
+    "published": "Thu, 16 Jul 2026 14:40:00 +0000",
+    "summary": "While everyone in AI is chasing \"superintelligence,\" Alexandre LeBrun, CEO of Yann LeCun’s world model startup, AMI Labs, dismisses the word....",
+    "source": "TechCrunch AI",
+    "date": "2026-07-17T15:33:33.467105",
+    "ai_summary": "Alexandre LeBrun, da AMI Labs, rejeita chamar sua IA de AGI ou superinteligência, criticando o hype."
+  },
+  {
+    "title": "How a former DeepMind researcher raised at a $300M pre-seed valuation before launching a product",
+    "link": "https://techcrunch.com/2026/07/16/how-a-former-deepmind-researcher-raised-at-a-300m-pre-seed-valuation-before-launching-a-product/",
+    "published": "Thu, 16 Jul 2026 15:02:00 +0000",
+    "summary": "Drawing on more than a decade spent helping build some of the world's most influential AI systems, including research that later informed the development of ChatGPT, Andrew Dai explains why he believes visual AI is one of the next major frontiers in artificial intelligence....",
+    "source": "TechCrunch AI",
+    "date": "2026-07-17T15:33:33.467005",
+    "ai_summary": "Ex‑pesquisador da DeepMind levanta $300 mi em pré‑seed e aposta na IA visual como próximo grande salto."
+  },
+  {
+    "title": "Why is OpenAI selling a ChatGPT basketball?",
+    "link": "https://techcrunch.com/2026/07/16/why-is-openai-selling-a-chatgpt-basketball/",
+    "published": "Thu, 16 Jul 2026 15:31:09 +0000",
+    "summary": "You may have heard that OpenAI released its first piece of hardware this week. You may not have heard about the ChatGPT basketball....",
+    "source": "TechCrunch AI",
+    "date": "2026-07-17T15:33:33.466949",
+    "ai_summary": "OpenAI lançou sua primeira hardware: uma bola de basquete ChatGPT, combinando IA e esporte para promover interação di..."
+  },
+  {
+    "title": "Yes, you can now order DoorDash from the command line",
+    "link": "https://techcrunch.com/2026/07/16/yes-you-can-now-order-doordash-from-the-command-line/",
+    "published": "Thu, 16 Jul 2026 15:38:55 +0000",
+    "summary": "DoorDash is opening a limited beta of dd-cli, a command-line tool that lets developers and AI agents search stores, build carts, and place orders from the terminal, marking another step toward software designed for AI agents instead of just humans....",
+    "source": "TechCrunch AI",
+    "date": "2026-07-17T15:33:33.466889",
+    "ai_summary": "DoorDash lança beta limitado do dd-cli, permitindo pedidos via terminal por desenvolvedores e IA."
+  },
+  {
+    "title": "Google’s AI Mode now lets you link and interact with select apps",
+    "link": "https://techcrunch.com/2026/07/16/googles-ai-mode-now-lets-you-link-and-interact-with-select-apps/",
+    "published": "Thu, 16 Jul 2026 16:00:00 +0000",
+    "summary": "With this new update, Google is expanding AI Mode beyond answering questions and into completing tasks across the apps they use regularly....",
+    "source": "TechCrunch AI",
+    "date": "2026-07-17T15:33:33.466821",
+    "ai_summary": "Modo IA do Google agora integra apps selecionados, permitindo executar tarefas além de responder perguntas."
+  },
+  {
+    "title": "Roblox launches an AI-powered game-creation feature in its mobile app",
+    "link": "https://techcrunch.com/2026/07/16/roblox-launches-an-ai-powered-game-creation-feature-in-its-mobile-app/",
+    "published": "Thu, 16 Jul 2026 18:22:06 +0000",
+    "summary": "Roblox's new \"Build\" feature lets users generate basic games using a single text prompt....",
+    "source": "TechCrunch AI",
+    "date": "2026-07-17T15:33:33.466742",
+    "ai_summary": "Roblox lança recurso de IA no app móvel que cria jogos básicos a partir de um texto."
+  },
+  {
+    "title": "Google Vids now lets you star in your own AI videos",
+    "link": "https://techcrunch.com/2026/07/16/google-vids-now-lets-you-star-in-your-own-ai-videos/",
+    "published": "Thu, 16 Jul 2026 18:32:54 +0000",
+    "summary": "Google is adding personalized AI avatars to Vids that let users create videos starring a digital version of themselves, alongside Gemini Omni-powered tools for generating and editing videos from prompts and reference images....",
+    "source": "TechCrunch AI",
+    "date": "2026-07-17T15:33:33.466666",
+    "ai_summary": "Google Vids permite criar vídeos com avatar IA personalizado, usando Gemini Omni para gerar/editar a partir de prompts."
+  },
+  {
+    "title": "Why the first GPU financiers are turning to inference chips in a $400 million deal",
+    "link": "https://techcrunch.com/2026/07/17/why-the-first-gpu-financiers-are-turning-to-inference-chips-in-a-400-million-deal/",
+    "published": "Fri, 17 Jul 2026 12:00:00 +0000",
+    "summary": "A $400 million chip-backed loan points to the next wave of AI infrastructure deals....",
+    "source": "TechCrunch AI",
+    "date": "2026-07-17T15:33:33.466573",
+    "ai_summary": "Financiadores de GPUs mudam para chips de inferência em empréstimo de US$400 mi, sinalizando nova fase da infraestrut..."
+  }
+]
